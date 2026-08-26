@@ -1,0 +1,303 @@
+{
+  "routine": {
+    "id": "barbell-operator-full-power",
+    "name": "Barbell Operator: Full Power & Conditioning",
+    "description": "Rutina de Powerbuilding de 4 días enfocada en los 3 grandes (Squat, Bench, Deadlift), movimientos olímpicos modificados y acondicionamiento metabólico. Diseñada para gimnasios de garage (Barra + Discos + Barra de dominadas).",
+    "goal": "Fuerza, Potencia, Hipertrofia Funcional",
+    "level": "Intermedio/Avanzado",
+    "frequency": "4 días por semana",
+    "equipment": ["Barbell", "Plates", "Pull-up Bar", "Bench"],
+    "schedule": [
+      {
+        "dayNumber": 1,
+        "title": "Piernas de Acero & Potencia",
+        "focus": "Lower Body Push & Power",
+        "blocks": [
+          {
+            "blockId": "d1-activation",
+            "type": "power",
+            "title": "A. Activación & Potencia",
+            "exercises": [
+              {
+                "id": "power-clean",
+                "name": "Power Clean",
+                "sets": 5,
+                "reps": "3",
+                "rest": "120s",
+                "notes": "Enfoque en velocidad pura. Recibe la barra en cuarto de sentadilla."
+              }
+            ]
+          },
+          {
+            "blockId": "d1-strength",
+            "type": "strength",
+            "title": "B. Fuerza Principal",
+            "exercises": [
+              {
+                "id": "back-squat",
+                "name": "Back Squat",
+                "sets": 4,
+                "reps": "5-6",
+                "rest": "180s",
+                "notes": "Romper la paralela. Peso retador pero técnica estricta."
+              }
+            ]
+          },
+          {
+            "blockId": "d1-accessory",
+            "type": "accessory",
+            "title": "C. Accesorio Unilateral",
+            "exercises": [
+              {
+                "id": "reverse-lunges",
+                "name": "Barbell Reverse Lunges",
+                "sets": 3,
+                "reps": "8-10 por pierna",
+                "rest": "90s",
+                "notes": "Paso hacia atrás para mayor énfasis en glúteo y protección de rodilla."
+              }
+            ]
+          },
+          {
+            "blockId": "d1-wod",
+            "type": "wod",
+            "title": "D. WOD: Leg Burner",
+            "wodDetails": {
+              "format": "For Time",
+              "scheme": "21 - 15 - 9",
+              "timeCap": "10 min"
+            },
+            "exercises": [
+              {
+                "id": "thrusters",
+                "name": "Thrusters",
+                "weightGuidance": "Ligero/Moderado",
+                "notes": "Fluidez entre la sentadilla y el empuje."
+              },
+              {
+                "id": "bar-facing-burpees",
+                "name": "Bar Facing Burpees",
+                "notes": "Saltar la barra con ambos pies juntos."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNumber": 2,
+        "title": "Empuje Pesado & Tracción",
+        "focus": "Upper Body Push (Bench Focus) & Pull",
+        "blocks": [
+          {
+            "blockId": "d2-main-strength",
+            "type": "strength",
+            "title": "A. Fuerza Principal (Empuje)",
+            "exercises": [
+              {
+                "id": "bench-press",
+                "name": "Bench Press",
+                "sets": 5,
+                "reps": "5",
+                "rest": "180s",
+                "notes": "Estilo Powerlifting. Pies plantados, retracción escapular. Controla la bajada."
+              }
+            ]
+          },
+          {
+            "blockId": "d2-secondary-strength",
+            "type": "strength",
+            "title": "B. Fuerza Secundaria (Vertical)",
+            "exercises": [
+              {
+                "id": "overhead-press",
+                "name": "Strict Overhead Press",
+                "sets": 3,
+                "reps": "8-10",
+                "rest": "120s",
+                "notes": "De pie. Apretar glúteos y abdomen. Sin impulso de piernas."
+              }
+            ]
+          },
+          {
+            "blockId": "d2-pull",
+            "type": "strength",
+            "title": "C. Tracción Vertical",
+            "exercises": [
+              {
+                "id": "weighted-pullups",
+                "name": "Weighted Pull-Ups",
+                "sets": 4,
+                "reps": "6-8",
+                "rest": "120s",
+                "notes": "Si no hay lastre, hacer excéntricas lentas (3s bajando)."
+              }
+            ]
+          },
+          {
+            "blockId": "d2-wod",
+            "type": "wod",
+            "title": "D. WOD: Upper Pump",
+            "wodDetails": {
+              "format": "EMOM",
+              "duration": "10 min",
+              "description": "Alternar ejercicios cada minuto."
+            },
+            "exercises": [
+              {
+                "id": "floor-press",
+                "name": "Minute Odd: Floor Press",
+                "reps": "12-15",
+                "notes": "Explosivo. Tríceps y pecho."
+              },
+              {
+                "id": "strict-pullups-rows",
+                "name": "Minute Even: Max Strict Pull-ups or Rows",
+                "reps": "Max Effort",
+                "notes": "Calidad sobre cantidad."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNumber": 3,
+        "title": "Espalda & Cadena Posterior",
+        "focus": "Deadlift & Pulling Power",
+        "blocks": [
+          {
+            "blockId": "d3-power",
+            "type": "power",
+            "title": "A. Activación (Hombro Seguro)",
+            "exercises": [
+              {
+                "id": "power-snatch",
+                "name": "Power Snatch",
+                "sets": 5,
+                "reps": "3",
+                "rest": "120s",
+                "notes": "Recibir con rodillas semiflexionadas. NO bajar a Overhead Squat. Si molesta, cambiar por High Pulls."
+              }
+            ]
+          },
+          {
+            "blockId": "d3-strength",
+            "type": "strength",
+            "title": "B. Fuerza Bruta",
+            "exercises": [
+              {
+                "id": "deadlift",
+                "name": "Deadlift",
+                "sets": 4,
+                "reps": "5, 5, 3, 3+",
+                "rest": "180s",
+                "notes": "Pirámide ascendente de peso. La última serie es AMRAP (dejando 1-2 reps en reserva)."
+              }
+            ]
+          },
+          {
+            "blockId": "d3-accessory",
+            "type": "hypertrophy",
+            "title": "C. Construcción de Espalda",
+            "exercises": [
+              {
+                "id": "pendlay-row",
+                "name": "Pendlay Rows",
+                "sets": 4,
+                "reps": "8",
+                "rest": "90s",
+                "notes": "Espalda paralela al suelo. La barra debe tocar el piso en cada repetición."
+              }
+            ]
+          },
+          {
+            "blockId": "d3-wod",
+            "type": "wod",
+            "title": "D. WOD: Grip & Hips",
+            "wodDetails": {
+              "format": "AMRAP",
+              "duration": "12 min"
+            },
+            "exercises": [
+              {
+                "id": "rdl",
+                "name": "Romanian Deadlift",
+                "reps": "10",
+                "weightGuidance": "95-135 lbs"
+              },
+              {
+                "id": "double-unders",
+                "name": "Double Unders / Single Skips",
+                "reps": "30 / 60"
+              },
+              {
+                "id": "toes-to-bar",
+                "name": "Toes to Bar / Knee Raises",
+                "reps": "10"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "dayNumber": 4,
+        "title": "Powerbuilding & Volumen",
+        "focus": "Full Body & Mental Toughness",
+        "blocks": [
+          {
+            "blockId": "d4-hybrid",
+            "type": "strength",
+            "title": "A. Fuerza Híbrida",
+            "exercises": [
+              {
+                "id": "front-squat",
+                "name": "Front Squat",
+                "sets": 4,
+                "reps": "8-10",
+                "rest": "120s",
+                "notes": "Mantener codos altos. Enfocarse en cuádriceps y core."
+              }
+            ]
+          },
+          {
+            "blockId": "d4-hypertrophy",
+            "type": "hypertrophy",
+            "title": "B. Hipertrofia & Brazos",
+            "exercises": [
+              {
+                "id": "supine-row",
+                "name": "Barbell Row (Supine Grip)",
+                "sets": 3,
+                "reps": "10-12",
+                "notes": "Palmas mirando hacia arriba para involucrar bíceps."
+              },
+              {
+                "id": "superset-arms",
+                "name": "Superset: Barbell Curl + Skullcrushers",
+                "sets": 3,
+                "reps": "12 + 12",
+                "notes": "Sin descanso entre ejercicios."
+              }
+            ]
+          },
+          {
+            "blockId": "d4-wod",
+            "type": "wod",
+            "title": "C. WOD: The Finisher",
+            "wodDetails": {
+              "format": "Chipper",
+              "description": "Completar todos los items en orden una sola vez.",
+              "timeCap": "20 min"
+            },
+            "exercises": [
+              { "id": "push-ups", "name": "Push-ups", "reps": "40" },
+              { "id": "hang-power-clean", "name": "Hang Power Cleans", "reps": "30" },
+              { "id": "push-press", "name": "Push Press", "reps": "20" },
+              { "id": "chin-ups", "name": "Chin-ups", "reps": "10" },
+              { "id": "air-squats", "name": "Air Squats", "reps": "40" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
