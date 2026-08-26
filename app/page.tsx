@@ -1,12 +1,10 @@
 import RoutineApp from './components/routine';
-import ROUTINE_DATA from "../public/wod.json";
-import { RoutineData } from './type';
-
-const typedRoutine = ROUTINE_DATA as RoutineData;
-
+import { getWodData } from '@/lib/wod';
 
 export default async function RoutinePage() {
+  const typedRoutine = await getWodData();
+
   return (
     <RoutineApp routine={typedRoutine.routine} />
-  )
+  );
 }
