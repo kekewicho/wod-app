@@ -5,7 +5,8 @@ import {
   Flame, 
   Clock, 
   Zap, 
-  Activity
+  Activity,
+  Users
 } from 'lucide-react';
 
 interface BlockCardProps {
@@ -13,8 +14,8 @@ interface BlockCardProps {
 }
 
 export const BlockCard: React.FC<BlockCardProps> = ({ block }) => {
-  const isWod = block.type === 'wod';
-  const isPower = block.type === 'power';
+  const isWod = block.type === 'wod' || block.type === 'conditioning';
+  const isPower = block.type === 'power' || block.type === 'activation';
   
   let borderColor = 'border-l-4 border-slate-600';
   let icon = <Dumbbell className="text-slate-400" />;
@@ -51,6 +52,13 @@ export const BlockCard: React.FC<BlockCardProps> = ({ block }) => {
       </div>
 
       <div className="p-4">
+        {block.partnerNote && (
+          <div className="mb-4 bg-emerald-950/40 border border-emerald-500/30 rounded-md p-3 flex items-start gap-2 text-xs text-emerald-200">
+            <Users size={15} className="text-emerald-400 mt-0.5 flex-shrink-0" />
+            <p className="leading-relaxed">{block.partnerNote}</p>
+          </div>
+        )}
+
         {isWod && block.wodDetails && (
           <div className="mb-4 bg-slate-950 p-3 rounded border border-slate-800">
             <div className="flex items-center justify-between text-slate-300 text-sm mb-2">
@@ -71,7 +79,7 @@ export const BlockCard: React.FC<BlockCardProps> = ({ block }) => {
         )}
 
         {block.exercises.map((ex, idx) => (
-          <ExerciseItem key={idx} exercise={ex} type={block.type} />
+          <ExerciseItem key={ex.id ?? idx} exercise={ex} type={block.type} />
         ))}
       </div>
     </div>

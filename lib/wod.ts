@@ -1,8 +1,31 @@
 import localWodData from '@/public/wod.json';
-import { RoutineData } from '@/app/type';
+import { Routine, RoutineData } from '@/app/type';
+
+function normalizeRoutineData(raw: unknown): RoutineData | null {
+  if (!raw || typeof raw !== 'object') {
+    return null;
+  }
+
+  const record = raw as { routines?: unknown; routine?: unknown };
+
+  if (Array.isArray(record.routines) && record.routines.length > 0) {
+    return { routines: record.routines as Routine[] };
+  }
+
+  if (record.routine && typeof record.routine === 'object') {
+    return { routines: [record.routine as Routine] };
+  }
+
+  return null;
+}
+
+function getLocalFallback(): RoutineData {
+  return normalizeRoutineData(localWodData) ?? { routines: [] };
+}
 
 /**
- * Fetches WOD routine data asynchronously from Google Drive using environment variables.
+ * Fetches WOD routines asynchronously from Google Drive using environment variables.
+ * Supports both `{ routines: [...] }` and legacy `{ routine: {...} }` schemas.
  * Falls back to the local public/wod.json file if the environment variable is missing or request fails.
  */
 export async function getWodData(): Promise<RoutineData> {
@@ -10,7 +33,7 @@ export async function getWodData(): Promise<RoutineData> {
   const apiKey = process.env.GOOGLE_API_KEY;
 
   if (!fileId) {
-    return localWodData as RoutineData;
+    return getLocalFallback();
   }
 
   try {
@@ -27,14 +50,15 @@ export async function getWodData(): Promise<RoutineData> {
     }
 
     const data = await response.json();
+    const normalized = normalizeRoutineData(data);
 
-    if (!data || typeof data !== 'object' || !('routine' in data)) {
+    if (!normalized) {
       throw new Error('Invalid WOD data structure received from Google Drive');
     }
 
-    return data as RoutineData;
+    return normalized;
   } catch (error) {
     console.error('[WOD Service] Error fetching from Google Drive, falling back to local json:', error);
-    return localWodData as RoutineData;
+    return getLocalFallback();
   }
 }
