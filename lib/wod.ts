@@ -1,4 +1,3 @@
-import localWodData from '@/public/wod.json';
 import { Routine, RoutineData } from '@/app/type';
 
 function normalizeRoutineData(raw: unknown): RoutineData | null {
@@ -19,21 +18,18 @@ function normalizeRoutineData(raw: unknown): RoutineData | null {
   return null;
 }
 
-function getLocalFallback(): RoutineData {
-  return normalizeRoutineData(localWodData) ?? { routines: [] };
-}
-
 /**
  * Fetches WOD routines asynchronously from Google Drive using environment variables.
  * Supports both `{ routines: [...] }` and legacy `{ routine: {...} }` schemas.
- * Falls back to the local public/wod.json file if the environment variable is missing or request fails.
+ * Returns an empty routines list if the environment variable is missing or the request fails.
  */
 export async function getWodData(): Promise<RoutineData> {
   const fileId = process.env.GOOGLE_DRIVE_FILE_ID;
   const apiKey = process.env.GOOGLE_API_KEY;
 
   if (!fileId) {
-    return getLocalFallback();
+    console.error('[WOD Service] Missing GOOGLE_DRIVE_FILE_ID environment variable.');
+    return { routines: [] };
   }
 
   try {
@@ -42,7 +38,7 @@ export async function getWodData(): Promise<RoutineData> {
       : `https://drive.google.com/uc?export=download&id=${fileId}`;
 
     const response = await fetch(url, {
-      next: { revalidate: 60 },
+      cache: 'no-store',
     });
 
     if (!response.ok) {
@@ -58,7 +54,7 @@ export async function getWodData(): Promise<RoutineData> {
 
     return normalized;
   } catch (error) {
-    console.error('[WOD Service] Error fetching from Google Drive, falling back to local json:', error);
-    return getLocalFallback();
+    console.error('[WOD Service] Error fetching from Google Drive:', error);
+    return { routines: [] };
   }
 }
